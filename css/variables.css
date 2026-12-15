@@ -6,6 +6,15 @@
     --dark: #1a1a1a;
     --grey-light: #ecf0f1;
     --highlight: #f39c12;
+    --forecast-card-bg: rgba(255, 255, 255, 0.05);
+
+    /* Clima */
+    --weather-city-glow: 0 0 0.75rem rgba(255, 255, 255, 0.35);
+    --weather-temp-glow: 0 0 0.75rem rgba(255, 255, 255, 0.5);
+    --weather-icon-size: 6rem;
+    --weather-conditions-width: 11rem;
+    --forecast-card-width: 5rem;
+    --forecast-icon-size: 3rem;
 
     /* Tipografía */
     --font-light: 300;

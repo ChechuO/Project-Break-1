@@ -135,16 +135,17 @@ section {
     }
 }
 
-/*-------------- Reloj -------------*/
+/*-------------- paneles -------------*/
 
-#reloj {
+#reloj,
+#tiempo {
     display: flex;
     justify-content: center;
     width: 90%;
     max-width: 40rem;
 }
 
-.fondoReloj {
+.fondoPaneles {
     width: 100%;
     padding: clamp(var(--spacing-sm), 5vw, var(--spacing-xl));
     border-radius: var(--spacing-sm);
@@ -153,6 +154,7 @@ section {
     text-align: center;
 }
 
+/*--------------reloj -------------*/
 .hora {
     font-size: var(--fs-5xl);
     font-weight: var(--font-bold);
@@ -167,4 +169,149 @@ section {
     margin-top: var(--spacing-md);
     color: var(--primary);
     font-size: var(--fs-base);
+}
+
+/*-------------- tiempo -------------*/
+.ciudad {
+    font-size: var(--fs-xl);
+    font-weight: var(--font-bold);
+    text-shadow: var(--weather-city-glow);
+}
+
+.tiempoActual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-md) 0;
+}
+
+.divIcono {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.divIcono img {
+    width: var(--weather-icon-size);
+    height: var(--weather-icon-size);
+    object-fit: contain;
+}
+
+.tempActual {
+    font-size: var(--fs-5xl);
+    font-weight: var(--font-bold);
+    line-height: 1;
+    text-shadow: var(--weather-temp-glow);
+}
+
+.textoTemperatura {
+    margin-top: var(--spacing-xs);
+    font-size: var(--fs-lg);
+}
+
+.condiciones {
+    min-width: var(--weather-conditions-width);
+    text-align: left;
+}
+
+.condiciones p {
+    margin: var(--spacing-xs) 0;
+    color: var(--grey-light);
+    font-size: var(--fs-base);
+}
+
+.forecast {
+    display: flex;
+    gap: var(--spacing-xs);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: var(--spacing-xs) 0;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.forecastElement {
+    flex: 0 0 var(--forecast-card-width);
+    padding: var(--spacing-xs);
+    border-radius: var(--spacing-xs);
+    background: var(--forecast-card-bg);
+    scroll-snap-align: start;
+}
+
+.forecastElement img {
+    width: var(--forecast-icon-size);
+    height: var(--forecast-icon-size);
+    object-fit: contain;
+}
+
+.forecastHora,
+.forecastTemp {
+    font-size: var(--fs-sm);
+}
+
+.forecastTemp {
+    font-weight: var(--font-bold);
+}
+
+@media (max-width: 600px) {
+    .tiempoActual {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .condiciones {
+        text-align: center;
+    }
+}
+
+.errorTiempo {
+    display: flex;
+    min-height: 8rem;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--primary);
+    font-size: var(--fs-xl);
+    font-weight: var(--font-medium);
+}
+
+.iconoError svg {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+}
+
+.cargandoTiempo {
+    display: flex;
+    min-height: 8rem;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--primary);
+    font-size: var(--fs-xl);
+    font-weight: var(--font-medium);
+}
+
+.cargando {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border: 0.2rem solid rgba(212, 212, 212, 0.25);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: girarCargandoTiempo 0.8s linear infinite;
+}
+
+@keyframes girarCargandoTiempo {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cargando {
+        animation: none;
+    }
 }
