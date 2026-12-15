@@ -2,6 +2,7 @@
     /*Colores*/
     --primary: #d4d4d4;
     --background-def: #2b2b2b;
+    --bg-element: rgba(12, 12, 12, 0.96);
     --dark: #1a1a1a;
     --grey-light: #ecf0f1;
     --highlight: #f39c12;
@@ -31,4 +32,7 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
     --spacing-2xl: 4rem;
+
+    /* Sombras */
+    --shadow-md: 0 1rem 2.5rem rgba(0, 0, 0, 0.4);
 }

@@ -32,7 +32,7 @@ main {
     width: 50%;
     margin: 0 auto;
     border-radius: 9999px;
-    background-color: var(--dark);
+    background: var(--bg-element);
 }
 #logo-header {
     position: absolute;
@@ -93,7 +93,7 @@ section {
 
 /*-------------- Footer -------------*/
 #footer {
-    background-color: var(--dark);
+    background: var(--bg-element);
     color: var(--grey-light);
     padding: var(--spacing-sm);
     text-align: center;
@@ -133,4 +133,38 @@ section {
             0 0 8px var(--highlight),
             0 0 20px var(--highlight);
     }
+}
+
+/*-------------- Reloj -------------*/
+
+#reloj {
+    display: flex;
+    justify-content: center;
+    width: 90%;
+    max-width: 40rem;
+}
+
+.fondoReloj {
+    width: 100%;
+    padding: clamp(var(--spacing-sm), 5vw, var(--spacing-xl));
+    border-radius: var(--spacing-sm);
+    background: var(--bg-element);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.hora {
+    font-size: var(--fs-5xl);
+    font-weight: var(--font-bold);
+    text-shadow: 0 0 0.75rem rgba(255, 255, 255, 0.5);
+}
+
+.fecha {
+    font-size: var(--fs-lg);
+}
+
+.mensaje {
+    margin-top: var(--spacing-md);
+    color: var(--primary);
+    font-size: var(--fs-base);
 }
