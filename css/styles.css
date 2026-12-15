@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*-------------- Body -------------*/
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: var(--font-regular);
+    color: var(--primary);
+    background-color: var(--background-def);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+}
+
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: var(--spacing-xl);
+}
+
+/*-------------- Header -------------*/
+.header {
+    width: 50%;
+    margin: 0 auto;
+    border-radius: 9999px;
+    background-color: var(--dark);
+}
+#logo-header {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 70px;
+    width: 70px;
+    transform: translate(-50%, -50%);
+}
+.nav-header-home {
+    position: relative;
+    width: 70px;
+}
+.nav-header-list {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.nav-header-link a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+.nav-header-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+    .header {
+        width: 70%;
+    }
+
+    .nav-header-link a {
+        font-size: 0;
+        gap: 0;
+    }
+}
+@media (max-width: 600px) {
+    .header {
+        width: 90%;
+    }
+}
+
+/*-------------- Footer -------------*/
+#footer {
+    background-color: var(--dark);
+    color: var(--grey-light);
+    padding: var(--spacing-sm);
+    text-align: center;
+}
+.star-footer {
+    display: inline-block;
+    font-size: var(--fs-xl);
+    color: var(--highlight);
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.6;
+        text-shadow: 0 0 2px var(--highlight);
+    }
+    50% {
+        transform: scale(1.15) rotate(15deg);
+        opacity: 1;
+        text-shadow:
+            0 0 8px var(--highlight),
+            0 0 20px var(--highlight);
+    }
+}
