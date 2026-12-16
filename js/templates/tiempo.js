@@ -20,6 +20,7 @@ export async function pintarTiempo() {
 
     const html = `
                     <div class="fondoPaneles">
+                    <h2>Clima</h2>
                     <div class="ciudad">${tiempo.ciudad} / ${tiempo.pais}</div>
                     <div class="tiempoActual">
                         <div class="divIcono">

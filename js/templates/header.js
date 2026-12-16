@@ -22,7 +22,7 @@ export const generarHeader = () => {
                             <img
                                 id="logo-header"
                                 src="https://res.cloudinary.com/pslzx5jd/image/upload/v1795026582/Dragon-minimalista_blanco_ico.svg"
-                                alt="logo"/></a></li>
+                                alt="logo-boton volver a inicio"/></a></li>
                         <li class="nav-header-link"><a href="${projectLink('links/')}">
                             <svg viewBox="0 0 64 64">
                                 <path d="M26 40l-5 5a10 10 0 0 1-14-14l12-12a10 10 0 0 1 14 0"/>
