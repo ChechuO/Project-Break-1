@@ -1,5 +1,8 @@
 import { getWeather } from '../utils/weather.js';
 
+/**
+ * Obtiene los datos meteorológicos y los dibuja en el panel si existe.
+ */
 export async function pintarTiempo() {
     const tiempoSelect = document.querySelector('#tiempo');
     if (!tiempoSelect) return;

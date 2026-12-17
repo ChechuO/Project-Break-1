@@ -1,5 +1,19 @@
 import { obtenerUbicacion } from '../utils/ubicacion.js';
 
+/**
+ * Obtiene las condiciones actuales y el pronóstico horario de la ubicación del usuario.
+ * @returns {Promise<{
+ *   ciudad: string,
+ *   pais: string,
+ *   temp: number,
+ *   icono: string,
+ *   texto: string,
+ *   viento: number,
+ *   humedad: number,
+ *   precipitaciones: number | undefined,
+ *   forecast: Array<{ hora: string, temp: number, texto: string, icono: string }>
+ * }>} Datos meteorológicos preparados para el panel.
+ */
 export async function getWeather() {
     const ubicacion = await obtenerUbicacion();
     const ciudad = ubicacion.ciudad;

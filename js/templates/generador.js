@@ -1,5 +1,8 @@
 import { generarContraseña } from '../utils/generarContraseña.js';
 
+/**
+ * Dibuja el panel del generador de contraseñas cuando existe en la página.
+ */
 export const pintarGenerador = () => {
     const generadorSelect = document.querySelector('#generador');
     if (!generadorSelect) return;
@@ -27,6 +30,10 @@ export const pintarGenerador = () => {
     `;
     generadorSelect.innerHTML = html;
 };
+
+/**
+ * Valida la longitud indicada, genera una contraseña y la muestra en el panel.
+ */
 export const pintarPassword = () => {
     const divPass = document.querySelector('.outputGenerador');
     const spanPass = document.querySelector('#passwordGenerada');

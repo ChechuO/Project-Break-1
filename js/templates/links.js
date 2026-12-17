@@ -1,3 +1,6 @@
+/**
+ * Renderiza el panel de enlaces y carga los registros guardados en el navegador.
+ */
 export const pintarGeneradorLinks = () => {
     const panelLinksSelect = document.querySelector('#panelLinks');
     if (!panelLinksSelect) return;
@@ -18,6 +21,12 @@ export const pintarGeneradorLinks = () => {
     }
 };
 
+/**
+ * Añade una fila de enlace al contenedor del panel.
+ * @param {string} nombre Texto que identifica el enlace.
+ * @param {string} url Dirección web del enlace.
+ * @param {string} id Identificador único de la fila.
+ */
 const generarHtmlLink = (nombre, url, id) => {
     const contenedorLinksSelect = document.querySelector('.contenedorLinks');
     const html = `
@@ -45,6 +54,9 @@ const generarHtmlLink = (nombre, url, id) => {
     contenedorLinksSelect.innerHTML += html;
 };
 
+/**
+ * Valida y guarda el enlace de los campos del panel, y lo muestra en la lista.
+ */
 export const guardarLinks = () => {
     const inputNombre = document.getElementById('inputAddNombre');
     const inputUrl = document.getElementById('inputAddLink');
@@ -94,6 +106,10 @@ export const guardarLinks = () => {
     generarHtmlLink(nombre, url, id);
 };
 
+/**
+ * Elimina un enlace del DOM y de localStorage.
+ * @param {string} id Identificador del enlace que se eliminará.
+ */
 export const borrarLinks = (id) => {
     const elementoBorrar = document.getElementById(id);
     elementoBorrar.remove();

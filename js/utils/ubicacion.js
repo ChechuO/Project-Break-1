@@ -1,3 +1,7 @@
+/**
+ * Solicita las coordenadas actuales del navegador.
+ * @returns {Promise<GeolocationPosition>} Posición concedida por el usuario.
+ */
 function obtenerUbicacionGPS() {
     return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
@@ -36,6 +40,13 @@ function obtenerUbicacionGPS() {
     });
 }
 
+/**
+ * Convierte coordenadas GPS en información de localidad mediante geocodificación inversa.
+ * @param {number} lat Latitud.
+ * @param {number} lon Longitud.
+ * @returns {Promise<{ciudad: string, barrio: string, pais: string, nombreCompleto?: string}>}
+ * Información legible de la ubicación.
+ */
 async function obtenerNombreUbicacion(lat, lon) {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`;
 
@@ -70,6 +81,11 @@ async function obtenerNombreUbicacion(lat, lon) {
     }
 }
 
+/**
+ * Obtiene la ubicación del usuario y devuelve sus datos legibles.
+ * @returns {Promise<{ciudad: string, barrio: string, pais: string, nombreCompleto?: string}>}
+ * Información de localidad.
+ */
 export async function obtenerUbicacion() {
     const position = await obtenerUbicacionGPS();
     const { latitude, longitude } = position.coords;

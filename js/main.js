@@ -20,55 +20,87 @@ pintarReloj();
 setInterval(pintarReloj, 1000);
 pintarGenerador();
 
-pintarTiempo().catch((error) => {
+/**
+ * Muestra un estado de error si no se pueden obtener los datos meteorológicos.
+ * @param {unknown} error Error producido al cargar el tiempo.
+ */
+const mostrarErrorTiempo = (error) => {
     console.error('No se pudo mostrar el tiempo:', error);
     TiempoNoDisponible();
-});
+};
+pintarTiempo().catch(mostrarErrorTiempo);
 
 const botonGenerarPassword = document.querySelector('#botonGenerarPassword');
+
+/**
+ * Genera una contraseña cuando se pulsa el botón correspondiente.
+ */
+const generarPasswordDesdeBoton = () => {
+    pintarPassword();
+};
+
 if (botonGenerarPassword) {
-    botonGenerarPassword.addEventListener('click', () => {
-        pintarPassword();
-    });
+    botonGenerarPassword.addEventListener('click', generarPasswordDesdeBoton);
 }
+
 const botonCopiarPassword = document.querySelector('#botonCopiarPassword');
+
+/**
+ * Copia al portapapeles la contraseña mostrada.
+ */
+const copiarPasswordDesdeBoton = () => {
+    copiarCampoId('passwordGenerada');
+};
+
 if (botonCopiarPassword) {
-    botonCopiarPassword.addEventListener('click', () => {
-        copiarCampoId('passwordGenerada');
-    });
+    botonCopiarPassword.addEventListener('click', copiarPasswordDesdeBoton);
 }
 
 pintarGeneradorLinks();
 
 const botonAddLink = document.querySelector('#botonAddLink');
+
+/**
+ * Guarda el enlace escrito en el panel.
+ * @returns {void}
+ */
+const guardarLinkDesdeBoton = () => {
+    guardarLinks();
+};
+
 if (botonAddLink) {
-    botonAddLink.addEventListener('click', () => {
-        guardarLinks();
-    });
+    botonAddLink.addEventListener('click', guardarLinkDesdeBoton);
 }
 
 const panelLinks = document.querySelector('#panelLinks');
+
+/**
+ * Gestiona las acciones de copiar y borrar en las filas de enlaces.
+ * @param {MouseEvent} event Evento de clic dentro del panel.
+ */
+const gestionarClickPanelLinks = async (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const boton = event.target.closest('.botonLink');
+    if (!boton) return;
+
+    if (boton.dataset.accion === 'borrar' && boton.dataset.id) {
+        borrarLinks(boton.dataset.id);
+        return;
+    }
+
+    if (boton.dataset.accion === 'copiar') {
+        const href = boton.closest('.linkContainer')?.querySelector('.link')?.href;
+        if (!href) return;
+
+        try {
+            await navigator.clipboard.writeText(href);
+        } catch (error) {
+            console.error('No se pudo copiar el enlace:', error);
+        }
+    }
+};
+
 if (panelLinks) {
-    panelLinks.addEventListener('click', async (event) => {
-        if (!(event.target instanceof Element)) return;
-
-        const boton = event.target.closest('.botonLink');
-        if (!boton) return;
-
-        if (boton.dataset.accion === 'borrar' && boton.dataset.id) {
-            borrarLinks(boton.dataset.id);
-            return;
-        }
-
-        if (boton.dataset.accion === 'copiar') {
-            const href = boton.closest('.linkContainer')?.querySelector('.link')?.href;
-            if (!href) return;
-
-            try {
-                await navigator.clipboard.writeText(href);
-            } catch (error) {
-                console.error('No se pudo copiar el enlace:', error);
-            }
-        }
-    });
+    panelLinks.addEventListener('click', gestionarClickPanelLinks);
 }
