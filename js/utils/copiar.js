@@ -1,4 +1,4 @@
-export async function copiarCampo(idCampo) {
+export async function copiarCampoId(idCampo) {
     const valor = document.getElementById(idCampo);
     await navigator.clipboard.writeText(valor.textContent);
 }

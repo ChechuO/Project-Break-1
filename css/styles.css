@@ -31,7 +31,7 @@ main {
 .header {
     width: 50%;
     margin: 0 auto;
-    border-radius: 9999px;
+    border-radius: var(--radius-pill);
     background: var(--bg-element);
 }
 #logo-header {
@@ -176,7 +176,7 @@ section {
     box-sizing: border-box;
     width: 4.5rem;
     padding: var(--spacing-xs);
-    border: 1px solid rgba(212, 212, 212, 0.35);
+    border: 1px solid var(--border-control);
     border-radius: var(--spacing-xs);
     background: var(--dark);
     color: var(--primary);
@@ -193,20 +193,20 @@ section {
 .botonGenerador {
     padding: var(--spacing-xs) var(--spacing-md);
     border: 0;
-    border-radius: 9999px;
+    border-radius: var(--radius-pill);
     background: var(--primary);
     color: var(--dark);
     font: inherit;
     font-weight: var(--font-bold);
     cursor: pointer;
     transition:
-        filter 150ms ease,
-        transform 150ms ease;
+        filter var(--transition-fast) ease,
+        transform var(--transition-fast) ease;
 }
 
 .botonGenerador:hover {
     filter: brightness(1.1);
-    transform: translateY(-1px);
+    transform: translateY(var(--hover-lift));
 }
 
 .botonGenerador:focus-visible {
@@ -221,7 +221,7 @@ section {
     gap: var(--spacing-sm);
     margin-top: var(--spacing-md);
     padding: var(--spacing-sm);
-    border: 1px solid rgba(212, 212, 212, 0.15);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--spacing-xs);
     background: var(--forecast-card-bg);
     color: var(--primary);
@@ -242,23 +242,23 @@ section {
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
     padding: var(--spacing-xs);
-    border: 1px solid rgba(212, 212, 212, 0.25);
+    border: 1px solid var(--border-muted);
     border-radius: var(--spacing-xs);
     background: var(--dark);
     color: var(--primary);
     cursor: pointer;
     transition:
-        background-color 150ms ease,
-        color 150ms ease,
-        transform 150ms ease;
+        background-color var(--transition-fast) ease,
+        color var(--transition-fast) ease,
+        transform var(--transition-fast) ease;
 }
 
 .botonCopiar svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -269,7 +269,7 @@ section {
 .botonCopiar:hover {
     background: var(--primary);
     color: var(--dark);
-    transform: translateY(-1px);
+    transform: translateY(var(--hover-lift));
 }
 
 .botonCopiar:focus-visible {
@@ -279,6 +279,132 @@ section {
 
 .outputGenerador:empty {
     display: none;
+}
+
+/*-------------- enlaces -------------*/
+.fondoPaneles {
+    box-sizing: border-box;
+    padding: var(--spacing-xl);
+}
+
+.inputAddLink {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-control);
+    border-radius: var(--spacing-xs);
+    background: var(--dark);
+    color: var(--primary);
+    font: inherit;
+}
+
+#inputAddLink {
+    margin-top: var(--spacing-xs);
+}
+
+.inputAddLink::placeholder {
+    color: var(--text-placeholder);
+}
+
+.inputAddLink:focus-visible {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.botonAddLink {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--dark);
+    font: inherit;
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    transition:
+        filter var(--transition-fast) ease,
+        transform var(--transition-fast) ease;
+}
+
+.botonAddLink:hover {
+    filter: brightness(1.1);
+    transform: translateY(var(--hover-lift));
+}
+
+.botonAddLink:focus-visible,
+.botonLink:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.contenedorLinks {
+    display: grid;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-lg);
+}
+
+.linkContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--spacing-xs);
+    background: var(--forecast-card-bg);
+    text-align: left;
+}
+
+.link {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: var(--spacing-xs);
+    color: var(--primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color var(--transition-fast) ease;
+}
+
+.link:hover,
+.link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.botonLink {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--spacing-xs);
+    background: var(--dark);
+    color: var(--primary);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast) ease,
+        color var(--transition-fast) ease,
+        transform var(--transition-fast) ease;
+}
+
+.botonLink svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.botonLink:hover {
+    background: var(--primary);
+    color: var(--dark);
+    transform: translateY(var(--hover-lift));
 }
 
 /*--------------reloj -------------*/
@@ -425,7 +551,7 @@ section {
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;
-    border: 0.2rem solid rgba(212, 212, 212, 0.25);
+    border: 0.2rem solid var(--border-muted);
     border-top-color: var(--primary);
     border-radius: 50%;
     animation: girarCargandoTiempo 0.8s linear infinite;

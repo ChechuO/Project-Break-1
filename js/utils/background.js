@@ -17,12 +17,11 @@ const imgsBackground = [
 
 // se calcula la ruta a partir de donde se carfa el modulo
 
-const background = () => {
+export const background = () => {
     // se elige una imagen aleatoria a partir de el indice
     const url = imgsBackground[Math.floor(Math.random() * imgsBackground.length)];
     document.body.style.backgroundImage = `url('${url}')`;
 };
 
 background();
-
 setInterval(background, 20000);

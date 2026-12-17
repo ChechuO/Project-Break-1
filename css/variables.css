@@ -1,12 +1,16 @@
 :root {
     /*Colores*/
     --primary: #d4d4d4;
-    --background-def: #2b2b2b;
+    --background-def: #080808;
     --bg-element: rgba(12, 12, 12, 0.96);
     --dark: #1a1a1a;
     --grey-light: #ecf0f1;
     --highlight: #f39c12;
     --forecast-card-bg: rgba(255, 255, 255, 0.05);
+    --border-subtle: rgba(212, 212, 212, 0.15);
+    --border-muted: rgba(212, 212, 212, 0.25);
+    --border-control: rgba(212, 212, 212, 0.35);
+    --text-placeholder: rgba(212, 212, 212, 0.65);
 
     /* Clima */
     --weather-city-glow: 0 0 0.75rem rgba(255, 255, 255, 0.35);
@@ -41,6 +45,13 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
     --spacing-2xl: 4rem;
+
+    /* Interfaz */
+    --radius-pill: 9999px;
+    --icon-button-size: 2.75rem;
+    --icon-size-sm: 1.25rem;
+    --transition-fast: 150ms;
+    --hover-lift: -1px;
 
     /* Sombras */
     --shadow-md: 0 1rem 2.5rem rgba(0, 0, 0, 0.4);
